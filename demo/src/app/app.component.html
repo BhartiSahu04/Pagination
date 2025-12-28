@@ -1,0 +1,128 @@
+<div class="container">
+
+  <!-- CREATE PRODUCT CARD -->
+  <div class="create-card">
+    <h3>Add New Product</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Product Name</label>
+        <input
+          type="text"
+          placeholder="Enter product name"
+          [(ngModel)]="product.name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Price</label>
+        <input
+          type="number"
+          placeholder="Enter price"
+          [(ngModel)]="product.price"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <input
+          type="number"
+          placeholder="Enter quantity"
+          [(ngModel)]="product.quantity"
+        />
+      </div>
+
+      <div class="form-group btn-group">
+        <label>&nbsp;</label>
+        <button class="add-btn" (click)="createProduct()">
+          Add Product
+        </button>
+      </div>
+    </div>
+
+    <!-- RESPONSE MESSAGE -->
+    <div *ngIf="message" class="message">
+      {{ message }}
+    </div>
+  </div>
+
+  <!-- FILTER PRODUCTS -->
+  <div class="filter-card">
+    <h3>Filter Products</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" placeholder="Product name" [(ngModel)]="searchName" />
+      </div>
+
+      <div class="form-group">
+        <label>Min Price</label>
+        <input type="number" placeholder="Min price" [(ngModel)]="minPrice" />
+      </div>
+
+      <div class="form-group">
+        <label>Max Price</label>
+        <input type="number" placeholder="Max price" [(ngModel)]="maxPrice" />
+      </div>
+
+      <div class="form-group">
+        <label>Min Quantity</label>
+        <input type="number" placeholder="Min qty" [(ngModel)]="minQty" />
+      </div>
+
+      <div class="form-group">
+        <label>Max Quantity</label>
+        <input type="number" placeholder="Max qty" [(ngModel)]="maxQty" />
+      </div>
+
+      <div class="form-group btn-group">
+        <label>&nbsp;</label>
+        <button class="filter-btn" (click)="applyFilter()">Apply Filter</button>
+        <button class="reset-btn" (click)="loadAll()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MANAGEMENT -->
+  <h2>Product Management</h2>
+
+  <div class="controls">
+    <select [(ngModel)]="sortField">
+      <option value="name">Name</option>
+      <option value="price">Price</option>
+      <option value="quantity">Quantity</option>
+    </select>
+
+    <button (click)="paginateAndSort()">Apply</button>
+    <button (click)="loadAll()">Reset</button>
+  </div>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th (click)="sortBy('name')">Name</th>
+      <th (click)="sortBy('price')">Price</th>
+      <th (click)="sortBy('quantity')">Qty</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>₹{{ p.price }}</td>
+      <td>{{ p.quantity }}</td>
+    </tr>
+<!--    UPDATE PRODUCT DETAILS CODE START-->
+
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="prevPage()">Prev</button>
+    <span>Page {{ offset + 1 }}</span>
+    <button (click)="nextPage()">Next</button>
+  </div>
+
+</div>
